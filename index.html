@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 Friendship Proposal 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7, #ffd1dc);
+    background-size: 300% 300%;
+    animation: bgMove 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 8s linear infinite;
+    opacity: 0.7;
+}
+@keyframes float {
+    0% { transform: translateY(110vh); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.96);
+    width: 380px;
+    padding: 35px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    animation: fadeIn 1.6s ease;
+    z-index: 5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { color: #e75480; }
+p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px auto;
+    border-radius: 25px;
+    border: 1px solid #f3a6b5;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    width: 90%;
+    margin: 10px auto;
+    padding: 13px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: block;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 0 20px rgba(255,77,109,0.6);
+}
+.yes:hover { transform: scale(1.08); }
+
+.no {
+    background: #ffd1dc;
+    color: #555;
+}
+
+.hidden { display: none; }
+
+/* GIF */
+.gif {
+    width: 180px;
+    margin: 15px auto;
+    border-radius: 18px;
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    font-size: 16px;
+    animation: sparkle 1.5s linear forwards;
+}
+@keyframes sparkle {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:10%">💖</div>
+<div class="heart" style="left:30%; animation-delay:2s;">✨</div>
+<div class="heart" style="left:50%; animation-delay:4s;">💝</div>
+<div class="heart" style="left:70%; animation-delay:1s;">🌸</div>
+<div class="heart" style="left:90%; animation-delay:3s;">💫</div>
+
+<!-- LOGIN PAGE -->
+<div class="card" id="loginPage">
+    <h1>Welcome 💕</h1>
+    <p>Please login to continue 🌷</p>
+
+    <input type="text" id="loginName" placeholder="Your Name 😊">
+    <input type="password" id="loginPass" placeholder="Secret Code 🔐">
+
+    <button class="yes" onclick="login()">Login 💖</button>
+
+    <p style="font-size:13px;color:#777;">
+        Hint: Any name & code works 😉
+    </p>
+</div>
+
+<!-- FRIENDSHIP PAGE -->
+<div class="card hidden" id="proposalPage">
+    <h1>Hey <span id="userName"></span> 💕</h1>
+
+    <p>
+        Some friendships are not planned,  
+        they just happen — and change everything 🌈
+    </p>
+
+    <img class="gif"
+     src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+     alt="friendship gif">
+
+    <p>
+        Through smiles 😊, support 🤝, secrets 🤫  
+        and countless memories 📸...
+        <br><br>
+        <strong>Will you be my friend forever? 🌷</strong>
+    </p>
+
+    <button class="yes" onclick="sendAnswer(event)">
+        Yes, Always! 💖
+    </button>
+
+    <button class="no" onclick="alert('Take your time 🌸 Friendship grows beautifully 💗')">
+        Let me think 😊
+    </button>
+</div>
+
+<script>
+function login() {
+    const name = document.getElementById("loginName").value.trim();
+    if (name === "") {
+        alert("Please enter your name 😊");
+        return;
+    }
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("proposalPage").classList.remove("hidden");
+    document.getElementById("userName").innerText = name;
+}
+
+function sendAnswer(e) {
+    const name = document.getElementById("userName").innerText;
+
+    // 🔴 CHANGE TO YOUR WHATSAPP NUMBER (with country code)
+    const yourNumber = "919999999999";
+
+    const message =
+`Hey! 💖
+It's ${name} 😊
+
+My answer is:
+YES, I will be your friend forever 🌷✨`;
+
+    window.open(
+        `https://wa.me/${yourNumber}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+
+    const emojis = ["✨","💖","🌸","💫","🎉","💝"];
+    for (let i = 0; i < 20; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = (e.clientX + Math.random()*80 - 40) + "px";
+        s.style.top = (e.clientY + Math.random()*80 - 40) + "px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1500);
+    }
+}
+</script>
+
+</body>
+</html>
+
+
